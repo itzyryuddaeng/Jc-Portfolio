@@ -2,1199 +2,366 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JCVRSE | Multimedia Content Producer Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JCVRSE's Portfolio | James Bautista, video editor in Cavite</title>
+<meta name="description" content="Video editing by James Bautista (JCVRSE) for South Runway Collectives, Montarra Design and Construction and local brands, plus poster and brand design. General Trias, Cavite." />
+<meta name="theme-color" content="#f2f6ee" />
 <link rel="icon" type="image/png" href="images/logo-icon.png" />
-
 <!--
-  ============================================================
-  HOW TO EDIT THIS FILE — read me first
-  ============================================================
-  Search for the word EDIT (all caps) to jump to every spot you
-  need to personalize. There are five kinds of things to swap in:
-
-  1. LOGO      — in the <nav> near the top of <body>
-  2. PHOTOS    — dashed-border boxes labelled "ADD PHOTO"
-  3. FB EMBED  — Facebook post/video links (2 demo embeds included,
-                 marked "DEMO EMBED — replace this href")
-  4. WORK SAMPLES — dashed-border boxes labelled "ADD IMAGE"
-  5. CONTACT   — email, phone, socials, QR code near the bottom
-
-  Facebook embeds only render on a real, publicly hosted domain
-  (Facebook blocks embeds opened as a local file). Once you upload
-  this file to Netlify, GitHub Pages, or any hosting, the embeds
-  will pull live data — including public like/comment/share counts
-  — straight from the post.
-  ============================================================
+  HOW TO EDIT
+  - Every video is an <a class="tile"> inside its client's section. Change href (video), the img (poster), data-text and the title.
+  - Design pieces are <button class="piece"> under "DESIGN".
+  - Keep videos small (720x1280, under 30 MB). GitHub refuses files over 100 MB.
 -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700;800;900&display=swap"
-  rel="stylesheet"
-/>
-
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
-    /* palette pulled straight from the JCVRSE logo: slate-teal bg,
-       deep navy helmet, mint-cream face */
-    --yellow: #5a8494;      /* was gold accent -> logo teal */
-    --yellow-deep: #3f6673; /* darker teal for hover/deep accents */
-    --black: #16262e;       /* was pure black -> logo's deep navy */
-    --ink: #17262b;
-    --paper: #f2f6ee;       /* was warm cream -> logo's mint-cream */
-    --white: #ffffff;
-    --gray: #64726f;
-    --line: #dbe4de;
-    --radius: 22px;
-    --maxw: 1140px;
+    /* straight from the JCVRSE logo */
+    --slate: #5a8494; --slate-deep: #35606f; --navy: #16252c; --sage: #cbd8cb; --mint: #f2f6ee; --white: #fff;
+    --soft: #4f605f;
+    --r: 14px; --g: clamp(12px, 1.5vw, 20px);
+    --wrap: min(1320px, 100% - clamp(40px, 6vw, 96px));
+    --h2: clamp(2rem, 1.1rem + 3.3vw, 3.75rem);
+    --ease: cubic-bezier(.2,.7,.2,1);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font: 400 1.0625rem/1.6 Poppins, Arial, sans-serif; color: var(--navy); background: var(--mint); }
+  a { color: inherit; } ul { list-style: none; } img, video { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; text-align: left; }
+  h1, h2, h3.big { font-family: 'Archivo Black', Arial, sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--h2); } h3.big { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.1; }
+  :focus-visible { outline: 3px solid var(--slate-deep); outline-offset: 3px; border-radius: var(--r); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; z-index: 30; background: var(--navy); color: var(--mint); padding: 10px 16px; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  section { padding: clamp(72px, 8.5vw, 132px) 0; }
+  .btn { display: inline-block; background: var(--navy); color: var(--mint); font-weight: 600; text-decoration: none; padding: 13px 24px; border-radius: 99px; transition: background .2s, transform .2s var(--ease); }
+  .btn:hover { background: var(--slate-deep); } .btn:active { transform: scale(.97); }
 
-  html { scroll-behavior: smooth; }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--mint); }
+  .nav .wrap { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 32px); height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 400 1.25rem 'Archivo Black', Arial, sans-serif; text-decoration: none; margin-right: auto; }
+  .logo img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+  .nav a:not(.logo, .btn) { text-decoration: none; font-weight: 500; font-size: 1rem; padding: 8px 0; }
+  .nav a:not(.logo, .btn):hover { color: var(--slate-deep); }
+  .nav .btn { padding: 10px 20px; font-size: 1rem; }
 
-  body {
-    font-family: 'Poppins', sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    overflow-x: hidden;
-  }
+  .hero { padding: clamp(24px, 3vw, 48px) 0 clamp(56px, 6vw, 88px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+  h1 { font-size: clamp(2.75rem, 5.5vw, 5.25rem); text-transform: uppercase; }
+  h1 span { display: inline-block; background: var(--slate); padding: .04em .12em .02em; margin: .06em 0 0 -.12em; }
+  .hero p { margin: 26px 0 30px; font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem); max-width: 34ch; }
+  .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); }
+  .mosaic > * { border-radius: var(--r); overflow: hidden; background: var(--slate); }
+  .mosaic video { width: 100%; height: 100%; object-fit: cover; }
+  .mosaic .tall { aspect-ratio: 9/16; }
+  .mosaic .pair { display: grid; grid-template-rows: 1.45fr 1fr; gap: var(--g); background: none; border-radius: 0; min-height: 0; }
+  .pair div { border-radius: var(--r); overflow: hidden; background: var(--slate); min-height: 0; position: relative; }
+  .pair img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pair .me img { object-position: 50% 12%; }
 
-  .display {
-    font-family: 'Archivo Black', sans-serif;
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-  }
+  .strip { background: var(--white); padding: 36px 0; overflow: hidden; }
+  .strip h2 { font: 500 1.125rem Poppins, Arial, sans-serif; letter-spacing: 0; text-align: center; margin-bottom: 26px; }
+  .track { display: flex; width: max-content; animation: slide 55s linear infinite; }
+  .strip:hover .track { animation-play-state: paused; }
+  .track ul { display: flex; gap: 40px; padding-right: 40px; }
+  .track li { width: 104px; text-align: center; font-size: .9375rem; line-height: 1.3; font-weight: 500; }
+  .track img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
 
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
-  img { max-width: 100%; display: block; }
+  /* client sections */
+  .navy { background: var(--navy); color: var(--mint); } .navy :focus-visible { outline-color: var(--sage); }
+  .sage { background: var(--sage); } .white { background: var(--white); }
+  .grid { display: grid; gap: clamp(28px, 3vw, 40px) var(--g); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grid + .grid, .monly + .grid { margin-top: clamp(64px, 7vw, 104px); }
+  .head { padding-right: 12px; } .head p { margin-top: 18px; max-width: 44ch; }
+  .six { grid-template-columns: repeat(6, minmax(0, 1fr)); } .span2 { grid-column: span 2; } .all { grid-column: 1 / -1; } .monly { display: none; }
+  .title { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(36px, 4vw, 60px); }
+  .tile { display: block; text-decoration: none; }
+  .pic { position: relative; aspect-ratio: 9/16; border-radius: var(--r); overflow: hidden; background: var(--slate); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .tile:hover img, .piece:hover img { transform: scale(1.035); }
+  .pic::after { content: ''; position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316252c'%3E%3Cpath d='M8.5 5.5v13l10-6.5z'/%3E%3C/svg%3E") center/24px no-repeat; transition: background-color .2s; }
+  .tile:hover .pic::after { background-color: var(--sage); }
+  .tile b { display: block; font-weight: 600; margin-top: 12px; line-height: 1.35; }
+  .tile small { display: block; font-size: .9375rem; line-height: 1.45; margin-top: 3px; color: var(--soft); }
+  .navy .tile small { color: #b9c9c6; } .sage .tile small { color: #33474a; }
 
-  .wrap {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wide .pic { aspect-ratio: 16/9; }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--black);
-    background: var(--yellow);
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
+  .fb { margin-top: clamp(64px, 7vw, 104px); }
+  .fbrow { display: flex; gap: var(--g); overflow-x: auto; margin-top: 26px; padding-bottom: 16px; scrollbar-color: var(--slate) var(--mint); }
+  .fbrow div { flex: 0 0 236px; aspect-ratio: 9/16; border-radius: var(--r); overflow: hidden; background: var(--sage); }
+  iframe { width: 100%; height: 100%; border: 0; }
 
-  .todo-box {
-    border: 2px dashed #b7c7c0;
-    border-radius: 16px;
-    background: repeating-linear-gradient(
-      135deg, #e6ede7, #e6ede7 10px, #dde7e0 10px, #dde7e0 20px
-    );
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #77877f;
-    font-weight: 600;
-    font-size: 13px;
-    gap: 6px;
-    padding: 18px;
-  }
-  .todo-box svg { width: 28px; height: 28px; opacity: 0.6; }
-  .todo-box .sub { font-weight: 400; font-size: 11px; color: #93a199; }
+  .quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } .art.posters .piece .sq { aspect-ratio: 4/5; }
+  .piece { display: flex; flex-direction: column; justify-content: flex-start; }
+  .piece .sq { display: block; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--white); }
+  .piece img { width: 100%; height: 100%; object-fit: contain; padding: 14px; transition: transform .6s var(--ease); }
+  .piece b { display: block; font-weight: 600; margin-top: 10px; line-height: 1.35; } .piece small { font-size: .9375rem; color: var(--soft); }
 
-  /* ---------- NAV ---------- */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(242,246,238,0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  /* EDIT: swap this text logo for <img src="your-logo.png" alt="Your Name" style="height:34px"> */
-  .logo {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .logo .dot { width: 10px; height: 10px; background: var(--yellow); border-radius: 50%; display: inline-block; }
+  .about .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .about img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r); }
+  .about p { margin-top: 22px; max-width: 60ch; }
+  dl { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; } dt { font-weight: 600; line-height: 1.4; } dd { color: var(--soft); }
 
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .nav-links a { position: relative; padding: 4px 0; }
-  .nav-links a:hover { color: var(--yellow-deep); }
+  .contact { background: var(--slate); color: #0a1216; padding-bottom: 40px; }
+  .contact .wrap { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .contact .full { width: min(340px, 72%); height: auto; margin-left: -8px; }
+  .mail { font: 400 clamp(1.125rem, 1.7vw, 1.5rem)/1.3 'Archivo Black', Arial, sans-serif; letter-spacing: -.01em; text-decoration: none; color: var(--mint); justify-self: start; }
+  .mail:hover { color: #0a1216; }
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; font-weight: 500; } .foot a { text-underline-offset: 4px; }
+  .soc { display: flex; gap: 10px; } .soc a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--mint); } .soc a:hover { background: #0a1216; } .soc svg { width: 20px; height: 20px; }
+  .contact :focus-visible { outline-color: #0a1216; }
 
-  .nav-cta {
-    background: var(--black);
-    color: var(--white);
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 13px;
-  }
+  dialog { margin: auto; border: 0; background: var(--navy); color: var(--mint); border-radius: var(--r); max-width: 94vw; max-height: 96dvh; overflow: auto; }
+  dialog::backdrop { background: rgba(10,18,22,.88); }
+  dialog :focus-visible { outline-color: var(--sage); }
+  #player[open] { display: grid; grid-template-columns: auto minmax(0, 300px); }
+  #player video { height: min(88dvh, 860px); aspect-ratio: 9/16; background: #000; }
+  #player.w[open] { grid-template-columns: minmax(0, 1fr); width: min(94vw, 1080px); } #player.w video { width: 100%; height: auto; max-height: 66dvh; aspect-ratio: 16/9; }
+  .info { padding: 28px; display: flex; flex-direction: column; } .info h3 { font: 400 1.5rem/1.15 'Archivo Black', Arial, sans-serif; } .info p { margin-top: 12px; } .info .who { color: #b9c9c6; margin-top: 6px; }
+  .ctl { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; } .ctl button, #box button { background: var(--mint); color: var(--navy); font-weight: 600; padding: 10px 18px; border-radius: 99px; } .ctl button:hover, #box button:hover { background: var(--sage); }
+  #box { text-align: center; padding: 16px; } #box img { max-height: 78dvh; margin: 0 auto; background: var(--white); } #box p { margin: 12px 0; }
 
-  .burger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px;
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-in] { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms); }
+    .js [data-in].in { opacity: 1; transform: none; }
   }
-  .burger span { width: 24px; height: 2px; background: var(--black); display: block; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .track { animation: none; width: auto; } .track ul { flex-wrap: wrap; justify-content: center; padding: 0 20px; } .track ul + ul { display: none; } }
 
-  /* ---------- HERO ---------- */
-  .hero {
-    position: relative;
-    padding: 64px 0 90px;
-    overflow: hidden;
+  @media (max-width: 1020px) { .quad .head { grid-column: 1 / -1; } .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .five, .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .five .head { grid-column: 1 / -1; }
+    html { scroll-padding-top: 112px; } .nav .wrap { flex-wrap: wrap; height: 112px; row-gap: 0; align-content: center; } .nav .btn { order: 1; } .nav a.opt { display: block; order: 2; font-size: .9375rem; } .nav .wrap::after { content: ""; order: 1; width: 100%; } }
+  @media (max-width: 760px) {
+    .hero .wrap, .title, .about .wrap { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 12.6vw; } .hero p { margin: 18px 0 22px; }
+    .mosaic { grid-template-columns: 1fr 1fr; } .mosaic .pair { grid-column: 1 / -1; order: 3; grid-template: none / 1fr 1fr; } .pair div { aspect-ratio: 1; }
+    .four, .six, .art { grid-template-columns: 1fr 1fr; } .nav .wrap { justify-content: space-between; column-gap: 8px; } .nav a.opt:not(.logo, .btn) { font-size: clamp(.7rem, 3.4vw, .875rem); } .nav a.opt[href='#about'] { display: none; } .monly { display: block; margin: 64px 0 22px; } .monly + .grid { margin-top: 0; } .four .head { grid-column: 1 / -1; }
+    .five.art { gap: 28px 14px; } .five .tile b { font-size: .875rem; margin-top: 8px; } .five:not(.art) { gap: 20px 10px; } .five .pic::after { width: 34px; height: 34px; left: 8px; bottom: 8px; background-size: 19px; }
+    .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc((100% - 100vw) / 2); padding: 0 20px 12px; scroll-padding: 20px; scrollbar-width: none; } .rail .tile { flex: 0 0 66vw; scroll-snap-align: start; } .rail .head { display: none; }
+    .three { grid-template-columns: 1fr; } .five.rail .tile b { font-size: 1rem; margin-top: 12px; } .five.rail .pic::after { width: 44px; height: 44px; left: 12px; bottom: 12px; background-size: 24px; } .five.rail { gap: 12px; }
+    .piece:last-child:nth-child(even) { grid-column: 1 / -1; } .piece:last-child:nth-child(even) .sq { aspect-ratio: 16/10; }
+    .piece img { padding: 10px; } dl { grid-template-columns: 1fr; gap: 18px; } .fbrow div { flex-basis: 200px; }
+    #player[open] { grid-template-columns: 1fr; } #player video { height: auto; width: min(94vw, 40dvh * 1); width: min(94vw, calc(60dvh * 9 / 16)); margin: 0 auto; } .info { padding: 16px 18px 18px; } .ctl { padding-top: 14px; }
   }
-  .hero .wrap {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: center;
-  }
-  .hero-quote {
-    font-size: 44px;
-    color: var(--yellow-deep);
-    line-height: 0;
-    display: block;
-    margin-bottom: 8px;
-  }
-  .hero h1 {
-    font-size: clamp(48px, 8vw, 92px);
-    text-transform: uppercase;
-  }
-  .hero h1 .hl {
-    background: var(--yellow);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    padding: 0 8px;
-  }
-  .hero-tagline {
-    margin-top: 22px;
-    font-size: 17px;
-    color: var(--gray);
-    max-width: 420px;
-  }
-  .hero-meta {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gray);
-  }
-  .hero-meta .name { color: var(--ink); font-weight: 800; }
-
-  .hero-photo-wrap {
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
-  .hero-photo-frame {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 3/4;
-    border-radius: var(--radius);
-    background: var(--black);
-    overflow: hidden;
-  }
-  /* EDIT: replace this .todo-box with <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover"> */
-  .hero-photo-frame .todo-box {
-    position: absolute;
-    inset: 10px;
-    border-radius: 16px;
-  }
-  .hero-badge {
-    position: absolute;
-    bottom: -18px;
-    left: -18px;
-    background: var(--yellow);
-    color: var(--black);
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    line-height: 1.2;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
-  }
-  .doodle {
-    position: absolute;
-    opacity: 0.55;
-    color: var(--black);
-  }
-  .doodle svg { width: 100%; height: 100%; }
-  .doodle.d1 { top: 6%; right: 6%; width: 46px; height: 46px; }
-  .doodle.d2 { top: 40%; left: 2%; width: 34px; height: 34px; }
-  .doodle.d3 { bottom: 8%; right: 42%; width: 30px; height: 30px; }
-
-  /* ---------- WORKED WITH ---------- */
-  .worked-with { padding: 56px 0 64px; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .worked-with-head { text-align: center; margin-bottom: 38px; }
-  .worked-with-head h3 {
-    font-size: clamp(20px, 2.6vw, 27px);
-    font-weight: 700;
-    color: var(--ink);
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 1.35;
-  }
-  .worked-with-marquee {
-    overflow: hidden;
-    width: 100%;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  }
-  .worked-with-track {
-    display: flex;
-    align-items: flex-start;
-    width: max-content;
-    gap: 44px;
-    will-change: transform;
-    cursor: grab;
-    touch-action: pan-y;
-    user-select: none;
-  }
-  .worked-with-track.dragging { cursor: grabbing; }
-  .worked-with-item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 96px; flex-shrink: 0; }
-  .worked-with-avatar img { -webkit-user-drag: none; pointer-events: none; }
-  .worked-with-avatar {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--paper);
-    border: 2px solid var(--line);
-    flex-shrink: 0;
-  }
-  .worked-with-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .worked-with-item span { font-size: 12.5px; font-weight: 600; text-align: center; color: var(--gray); }
-
-  /* ---------- ABOUT ---------- */
-  .about { padding: 80px 0; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .about .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
-  .about h2 { font-size: 34px; margin-bottom: 18px; }
-  .about-photo {
-    width: 100%;
-    aspect-ratio: 1/1;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--yellow);
-    padding: 10px;
-  }
-  /* EDIT: replace with your headshot */
-  .about-photo .todo-box { width: 100%; height: 100%; border-radius: 14px; }
-  .about .wrap > div:first-child .contact-card { margin-top: 26px; }
-
-  .about-bio { font-size: 15.5px; color: #4a4a4a; line-height: 1.75; margin-bottom: 34px; }
-  .about-bio strong { color: var(--ink); }
-
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-bottom: 34px; }
-  .about-grid h4 {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--gray); margin-bottom: 14px; font-weight: 700;
-  }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .skill-pill {
-    background: var(--paper); border: 1px solid var(--line);
-    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-  }
-  .exp-item { margin-bottom: 14px; }
-  .exp-item .role { font-weight: 700; font-size: 14px; }
-  .exp-item .when { font-size: 12px; color: var(--gray); }
-
-  .contact-card {
-    background: var(--black);
-    color: var(--white);
-    border-radius: var(--radius);
-    padding: 26px;
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 20px;
-    align-items: center;
-  }
-  .contact-socials { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-  .contact-socials a {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--white);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .contact-socials a:hover { background: var(--yellow); color: var(--black); }
-  .contact-socials svg { width: 18px; height: 18px; }
-  .contact-card h5 { font-size: 15px; margin-bottom: 8px; }
-  .contact-card ul { font-size: 13px; display: flex; flex-direction: column; gap: 5px; color: #d8d8d8; }
-
-  /* ---------- TABLE OF CONTENT ---------- */
-  .toc { padding: 80px 0; text-align: center; }
-  .toc-heading {
-    font-size: clamp(30px, 5vw, 48px);
-    text-transform: uppercase;
-    color: transparent;
-    -webkit-text-stroke: 1.5px #c5d3cb;
-    margin-bottom: 44px;
-  }
-  .toc-heading .fill { color: var(--ink); -webkit-text-stroke: 0; background: var(--yellow); padding: 0 6px; }
-  .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .toc-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 30px 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .toc-card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(0,0,0,0.08); }
-  .toc-icon {
-    width: 54px; height: 54px; border-radius: 14px; background: var(--yellow);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .toc-icon svg { width: 26px; height: 26px; }
-  .toc-card span { font-weight: 700; font-size: 14px; text-align: center; }
-
-  /* ---------- WORK SECTIONS ---------- */
-  .work-section { padding: 90px 0; }
-  .work-section:nth-of-type(even) { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .work-head { max-width: 640px; margin-bottom: 40px; }
-  .work-head h2 { font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 14px; text-transform: uppercase; }
-  .work-head p { color: var(--gray); font-size: 15px; line-height: 1.7; }
-  .badge-row { display: flex; gap: 8px; margin-top: 18px; }
-  .app-badge {
-    width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center;
-    justify-content: center; font-size: 11px; font-weight: 800; color: var(--white);
-  }
-
-  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .work-grid .todo-box { aspect-ratio: 4/5; }
-  .work-grid .todo-box.wide { grid-column: span 2; aspect-ratio: auto; }
-
-  /* ---------- BRAND IDENTITY GRID ---------- */
-  .brand-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 160px;
-    grid-auto-flow: dense;
-    gap: 16px;
-  }
-  .brand-item {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--paper);
-    border: 1px solid var(--line);
-  }
-  .brand-item.tall { grid-row: span 2; }
-  .brand-item.wide { grid-column: span 2; }
-  .brand-item img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
-  .brand-caption {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 22px 14px 10px;
-    background: linear-gradient(180deg, transparent, rgba(15,20,18,0.78) 65%);
-    color: #fff;
-  }
-  .brand-caption strong { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; }
-  .brand-caption span { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.82; margin-top: 1px; }
-
-  /* ---------- IMAGE LIGHTBOX ---------- */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(10,14,12,0.92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 56px 40px;
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease;
-  }
-  .lightbox.open { opacity: 1; visibility: visible; }
-  .lightbox img {
-    max-width: 100%;
-    max-height: 100%;
-    border-radius: 10px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-    object-fit: contain;
-  }
-  .lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 24px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    border: none;
-    color: #fff;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .lightbox-close:hover { background: rgba(255,255,255,0.22); }
-  .lightbox-caption {
-    position: absolute;
-    left: 0; right: 0; bottom: 22px;
-    text-align: center;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 0 20px;
-  }
-  .video-card { border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; background: #000; }
-
-  /* horizontally scrollable row of FB video embeds, side by side */
-  .video-scroll-row {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    padding: 4px 4px 16px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  .video-scroll-row::-webkit-scrollbar { height: 8px; }
-  .video-scroll-row::-webkit-scrollbar-track { background: var(--line); border-radius: 999px; }
-  .video-scroll-row::-webkit-scrollbar-thumb { background: var(--yellow-deep); border-radius: 999px; }
-  .video-card-scroll {
-    flex: 0 0 260px;
-    scroll-snap-align: start;
-    border-radius: 18px;
-    overflow: hidden;
-    aspect-ratio: 9/16;
-    background: #000;
-    box-shadow: 0 16px 30px rgba(0,0,0,0.12);
-  }
-  .video-card-scroll iframe { width: 100%; height: 100%; border: none; overflow: hidden; }
-  @media (max-width: 600px) {
-    .video-card-scroll { flex-basis: 220px; }
-  }
-
-  .hash-row { margin-top: 20px; font-size: 12.5px; color: var(--yellow-deep); font-weight: 600; }
-
-  /* ---------- FOOTER / CONTACT ---------- */
-  footer { background: var(--black); color: var(--white); padding: 80px 0 30px; }
-  .footer-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-bottom: 50px; }
-  .footer-top h2 { font-size: clamp(30px, 5vw, 46px); text-transform: uppercase; }
-  .footer-top h2 .hl { color: var(--yellow); }
-  .footer-top p { color: #b7b7b7; margin-top: 14px; max-width: 380px; }
-
-  .footer-card { background: #1f1f1f; border-radius: 18px; padding: 24px; display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; }
-  .footer-qr { width: 92px; height: 92px; background: var(--white); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 9px; font-weight: 700; text-align: center; padding: 6px; }
-  .footer-links { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #d8d8d8; }
-  .footer-links a:hover { color: var(--yellow); }
-
-  .footer-bottom { border-top: 1px solid #2c2c2c; padding-top: 22px; display: flex; justify-content: space-between; font-size: 12.5px; color: #8a8a8a; flex-wrap: wrap; gap: 10px; }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 900px) {
-    .nav-links, .nav-cta { display: none; }
-    .burger { display: flex; }
-    .hero .wrap { grid-template-columns: 1fr; }
-    .hero-photo-wrap { order: -1; }
-    .about .wrap { grid-template-columns: 1fr; }
-    .work-grid { grid-template-columns: repeat(2, 1fr); }
-    .brand-grid { grid-template-columns: repeat(2, 1fr); }
-    .footer-top { grid-template-columns: 1fr; }
-  }
-
-  .mobile-menu {
-    display: none;
-    flex-direction: column;
-    gap: 4px;
-    padding: 10px 24px 20px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { padding: 10px 0; font-weight: 600; border-bottom: 1px solid var(--line); }
-
-  /* content is visible by default (no scroll-gated hiding) so the page
-     always renders correctly for every viewer, screenshot tool, and
-     link-preview crawler, with or without JavaScript */
 </style>
 </head>
 <body>
+<a class="skip" href="#south-runway">Skip to the work</a>
+<div class="nav"><nav class="wrap" aria-label="Main">
+  <a class="logo" href="#top"><img src="images/logo-icon.png" width="44" height="44" alt="" />JCVRSE</a>
+  <a class="opt" href="#south-runway">South Runway</a><a class="opt" href="#montarra">Montarra</a><a class="opt" href="#fashion">Fashion</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#design">Design</a><a class="opt" href="#about">About</a>
+  <a class="btn" href="#contact">Let’s talk</a>
+</nav></div>
 
-<header>
-  <nav>
-    <a href="#top" class="logo"><img src="images/logo-icon.png" alt="JCVRSE logo" style="height:36px;width:36px;object-fit:cover;border-radius:9px;" />JCVRSE</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#work-smm">Social Media</a>
-      <a href="#work-pubmat">Branding</a>
-      <a href="#work-video">Video Editing</a>
-      <a href="#work-certification">Certification</a>
-    </div>
-    <a href="#contact" class="nav-cta">Let's Talk</a>
-    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#about">About</a>
-    <a href="#work-smm">Social Media</a>
-    <a href="#work-pubmat">Branding</a>
-    <a href="#work-certification">Certification</a>
-    <a href="#work-video">Video Editing</a>
-    <a href="#contact">Contact</a>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>JCVRSE’s<br /><span>Portfolio</span></h1>
+    <p>I’m James Bautista. I edit videos for runways, builders and local brands in Cavite.</p>
+    <a class="btn" href="#south-runway">See my latest work</a>
   </div>
-</header>
+  <div class="mosaic">
+    <div class="pair"><div class="me"><img src="images/hero-photo.jpg" alt="James Bautista" /></div><div><img src="images/logo-icon.png" alt="JCVRSE logo" /></div></div>
+    <div class="tall"><video class="loop" src="videos/hero-loop.mp4" poster="posters/hero-loop.webp" width="720" height="1280" muted loop playsinline autoplay aria-label="Clips from the Handog 2026 runway reels"></video></div>
+    <div class="tall"><video class="loop" src="videos/hero-montarra.mp4" poster="posters/hero-montarra.webp" width="720" height="1280" muted loop playsinline autoplay aria-label="Clips from the Montarra house reels"></video></div>
+  </div>
+</div></header>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="doodle d1">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><rect x="16" y="8" width="16" height="8" rx="2"/></svg>
-  </div>
-  <div class="doodle d2">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14h24l6 8v18H6z"/><path d="M14 26l16-6"/></svg>
-  </div>
-  <div class="doodle d3">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40 30 18l6 6-22 22z"/><path d="M28 20l6-6"/></svg>
-  </div>
-
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Multimedia Content Producer</div>
-      <span class="hero-quote">&#8220;</span>
-      <h1 class="display">
-        JCVRSE's<br /><span class="hl">Portfolio</span>.
-      </h1>
-      <p class="hero-tagline">
-        Content Creator, Video Editor &amp; Marketing Assistant — 3+ years
-        freelancing across SMEs, community orgs, and a tech startup, with
-        same-day turnarounds and an AI-fluent workflow.
-      </p>
-      <div class="hero-meta">
-        <span class="name">James Bautista</span>
-        <span>General Trias, Cavite · Selected Work 2025–2026</span>
-      </div>
-      <a href="https://drive.google.com/drive/folders/1fnebOFE2l5rLBXkbV9rkqkrXhPfgTeUE?usp=drive_link" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:13px;color:var(--yellow-deep);border-bottom:2px solid var(--yellow);padding-bottom:2px;">
-        View full portfolio on Google Drive &rarr;
-      </a>
-    </div>
-
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-frame">
-        <img src="images/hero-photo.jpg" alt="JCVRSE portrait" style="width:100%;height:100%;object-fit:cover;display:block;" />
-      </div>
-      <div class="hero-badge">Let's<br />Create</div>
-    </div>
-  </div>
+<section class="strip" aria-label="Clients">
+  <h2>Talents and brands I’ve worked with</h2>
+  <div class="track"><ul>
+    <li><img src="worked with logos/syd hartha.jpg" width="80" height="80" alt="" />Syd Hartha</li>
+    <li><img src="worked with logos/toneejay.jpg" width="80" height="80" alt="" />Toneejay</li>
+    <li><img src="worked with logos/cup of joe.jpg" width="80" height="80" alt="" />Cup of Joe</li>
+    <li><img src="worked with logos/Model Prodigy Circle.jpg" width="80" height="80" alt="" />Model Prodigy Circle</li>
+    <li><img src="worked with logos/eight cup.jpg" width="80" height="80" alt="" />Eight Cup</li>
+    <li><img src="worked with logos/carl arcusa.jpg" width="80" height="80" alt="" />Carl Arcusa</li>
+    <li><img src="worked with logos/muni-muni.jpg" width="80" height="80" alt="" />Muni-Muni</li>
+    <li><img src="worked with logos/Killiney.jpg" width="80" height="80" alt="" />Killiney</li>
+    <li><img src="worked with logos/ABdevify.jpg" width="80" height="80" alt="" />ABDevify</li>
+    <li><img src="worked with logos/Jon-Jon Ferrer.jpg" width="80" height="80" alt="" />Jon-Jon Ferrer</li>
+    <li><img src="worked with logos/Kanta mo, Kwento mo.jpg" width="80" height="80" alt="" />Kanta Mo, Kwento Mo</li>
+    <li><img src="worked with logos/dilaw.jpg" width="80" height="80" alt="" />Dilaw</li>
+    <li><img src="worked with logos/sugar cane.jpg" width="80" height="80" alt="" />Sugar Cane</li>
+  </ul><ul aria-hidden="true">
+    <li><img src="worked with logos/syd hartha.jpg" width="80" height="80" alt="" />Syd Hartha</li>
+    <li><img src="worked with logos/toneejay.jpg" width="80" height="80" alt="" />Toneejay</li>
+    <li><img src="worked with logos/cup of joe.jpg" width="80" height="80" alt="" />Cup of Joe</li>
+    <li><img src="worked with logos/Model Prodigy Circle.jpg" width="80" height="80" alt="" />Model Prodigy Circle</li>
+    <li><img src="worked with logos/eight cup.jpg" width="80" height="80" alt="" />Eight Cup</li>
+    <li><img src="worked with logos/carl arcusa.jpg" width="80" height="80" alt="" />Carl Arcusa</li>
+    <li><img src="worked with logos/muni-muni.jpg" width="80" height="80" alt="" />Muni-Muni</li>
+    <li><img src="worked with logos/Killiney.jpg" width="80" height="80" alt="" />Killiney</li>
+    <li><img src="worked with logos/ABdevify.jpg" width="80" height="80" alt="" />ABDevify</li>
+    <li><img src="worked with logos/Jon-Jon Ferrer.jpg" width="80" height="80" alt="" />Jon-Jon Ferrer</li>
+    <li><img src="worked with logos/Kanta mo, Kwento mo.jpg" width="80" height="80" alt="" />Kanta Mo, Kwento Mo</li>
+    <li><img src="worked with logos/dilaw.jpg" width="80" height="80" alt="" />Dilaw</li>
+    <li><img src="worked with logos/sugar cane.jpg" width="80" height="80" alt="" />Sugar Cane</li>
+  </ul></div>
 </section>
 
-<!-- ================= WORKED WITH ================= -->
-<section class="worked-with">
-  <div class="wrap">
-    <div class="worked-with-head">
-      <div class="eyebrow">Collaborations</div>
-      <h3 class="display">Talents &amp; brands I've had the pleasure of working with.</h3>
-    </div>
-    <div class="worked-with-marquee" id="workedWithMarquee">
-      <div class="worked-with-track" id="workedWithTrack">
-        <!-- set 1 -->
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/syd hartha.jpg" alt="Syd Hartha" /></div>
-          <span>Syd Hartha</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/toneejay.jpg" alt="Toneejay" /></div>
-          <span>Toneejay</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/cup of joe.jpg" alt="Cup of Joe" /></div>
-          <span>Cup of Joe</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/Model Prodigy Circle.jpg" alt="Model Prodigy Circle" /></div>
-          <span>Model Prodigy Circle</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/eight cup.jpg" alt="Eight Cup" /></div>
-          <span>Eight Cup</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/carl arcusa.jpg" alt="Carl Arcusa" /></div>
-          <span>Carl Arcusa</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/muni-muni.jpg" alt="Muni-Muni" /></div>
-          <span>Muni-Muni</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/Killiney.jpg" alt="Killiney" /></div>
-          <span>Killiney</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/ABdevify.jpg" alt="ABDevify" /></div>
-          <span>ABDevify</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/Jon-Jon Ferrer.jpg" alt="Jon-Jon Ferrer" /></div>
-          <span>Jon-Jon Ferrer</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/Kanta mo, Kwento mo.jpg" alt="Kanta Mo, Kwento Mo" /></div>
-          <span>Kanta Mo, Kwento Mo</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/dilaw.jpg" alt="Dilaw" /></div>
-          <span>Dilaw</span>
-        </div>
-        <div class="worked-with-item">
-          <div class="worked-with-avatar"><img src="worked with logos/sugar cane.jpg" alt="Sugar Cane" /></div>
-          <span>Sugar Cane</span>
-        </div>
-        <!-- set 2 (duplicate, for seamless loop) -->
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/syd hartha.jpg" alt="" /></div>
-          <span>Syd Hartha</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/toneejay.jpg" alt="" /></div>
-          <span>Toneejay</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/cup of joe.jpg" alt="" /></div>
-          <span>Cup of Joe</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/Model Prodigy Circle.jpg" alt="" /></div>
-          <span>Model Prodigy Circle</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/eight cup.jpg" alt="" /></div>
-          <span>Eight Cup</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/carl arcusa.jpg" alt="" /></div>
-          <span>Carl Arcusa</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/muni-muni.jpg" alt="" /></div>
-          <span>Muni-Muni</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/Killiney.jpg" alt="" /></div>
-          <span>Killiney</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/ABdevify.jpg" alt="" /></div>
-          <span>ABDevify</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/Jon-Jon Ferrer.jpg" alt="" /></div>
-          <span>Jon-Jon Ferrer</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/Kanta mo, Kwento mo.jpg" alt="" /></div>
-          <span>Kanta Mo, Kwento Mo</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/dilaw.jpg" alt="" /></div>
-          <span>Dilaw</span>
-        </div>
-        <div class="worked-with-item" aria-hidden="true">
-          <div class="worked-with-avatar"><img src="worked with logos/sugar cane.jpg" alt="" /></div>
-          <span>Sugar Cane</span>
-        </div>
-      </div>
-    </div>
+<main>
+<!-- SOUTH RUNWAY COLLECTIVES -->
+<section class="navy" id="south-runway"><div class="wrap">
+  <div class="title" data-in><h2>South Runway Collectives</h2><p>Most of my recent work. I cut the teaser, the interviews and a separate reel for every designer in their Handog 2026 street runway.</p></div>
+  <div class="grid five" data-group="South Runway Collectives">
+    <div class="head" data-in><h3 class="big">Nine designers, nine reels</h3><p>Each designer got their own cut of the night.</p></div>
+    <a class="tile" href="videos/handog-flip.mp4" data-text="Flip at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-flip.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Flip</b></a>
+    <a class="tile" href="videos/handog-maricris-dela-pena.mp4" data-text="Maricris Dela Peña at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-maricris-dela-pena.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Maricris Dela Peña</b></a>
+    <a class="tile" href="videos/handog-erin-rios.mp4" data-text="Erin Rios at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-erin-rios.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Erin Rios</b></a>
+    <a class="tile" href="videos/handog-celle.mp4" data-text="Célle at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-celle.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Célle</b></a>
+    <a class="tile" href="videos/handog-norgine-rambaud.mp4" data-text="Norgine Rambaud at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-norgine-rambaud.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Norgine Rambaud</b></a>
+    <a class="tile" href="videos/handog-macopa.mp4" data-text="Macopa at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-macopa.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Macopa</b></a>
+    <a class="tile" href="videos/handog-chandrias-la-robe.mp4" data-text="Chandria’s La Robe at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-chandrias-la-robe.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Chandria’s La Robe</b></a>
+    <a class="tile" href="videos/handog-gus-villa.mp4" data-text="Gus Villa at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-gus-villa.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Gus Villa</b></a>
+    <a class="tile" href="videos/handog-carl-arcusa.mp4" data-text="Carl Arcusa at Handog 2026, a street runway by South Runway Collectives." data-in><div class="pic"><img src="posters/handog-carl-arcusa.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Carl Arcusa</b></a>
   </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section class="about" id="about">
-  <div class="wrap">
-    <div>
-      <div class="about-photo">
-        <img src="images/about-photo.jpg" alt="JCVRSE portrait" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;" />
-      </div>
-
-      <div class="contact-card">
-        <div class="contact-socials">
-          <a href="https://www.facebook.com/jc.bautista.7370" target="_blank" rel="noopener" aria-label="Facebook profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/james-christian-bautista-511456292" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61584500200167" target="_blank" rel="noopener" aria-label="Facebook page">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-          </a>
-        </div>
-        <div>
-          <h5>Let's work together</h5>
-          <ul>
-            <li>jcbautista0427@gmail.com</li>
-            <li>0915-653-6660</li>
-            <li>General Trias, Cavite</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div>
-      <h2 class="display">Hello.</h2>
-      <p class="about-bio">
-        I'm <strong>James Christian Bautista</strong>, known online as <strong>JCVRSE</strong> —
-        a multimedia content creator with <strong>3+ years of freelance</strong> work across
-        SMEs, community organizations, and a tech startup, covering
-        <strong>video editing</strong>, <strong>pubmat &amp; graphic design</strong>, and
-        <strong>social media management</strong>. I pair hands-on creative execution with a
-        Computer Science background and a heavy AI-tool workflow, which usually means
-        same-day turnarounds and clients who stick around.
-      </p>
-
-      <div class="about-grid">
-        <div>
-          <h4>Software &amp; Tools</h4>
-          <div class="skill-pills">
-            <span class="skill-pill">Premiere Pro</span>
-            <span class="skill-pill">After Effects</span>
-            <span class="skill-pill">DaVinci Resolve</span>
-            <span class="skill-pill">CapCut</span>
-            <span class="skill-pill">Photoshop</span>
-            <span class="skill-pill">Canva</span>
-            <span class="skill-pill">Adobe Express</span>
-            <span class="skill-pill">Gemini Veo 3</span>
-            <span class="skill-pill">ChatGPT</span>
-          </div>
-        </div>
-        <div>
-          <h4>Experience</h4>
-          <div class="exp-item">
-            <div class="role">Content Creator, Video Editor &amp; Marketing Assistant</div>
-            <div class="when">Freelance — Jan 2022 — Present</div>
-          </div>
-          <div class="exp-item">
-            <div class="role">Marketing Assistant, Web Dev Startup</div>
-            <div class="when">Aug 2023 — Dec 2023</div>
-          </div>
-          <h4 style="margin-top:22px;">Education</h4>
-          <div class="exp-item">
-            <div class="role">BS Computer Science, Cavite State University (Bacoor)</div>
-            <div class="when">2023 — Present (Expected 2028)</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <h3 class="big monly">Before the show</h3>
+  <div class="grid four rail" data-group="South Runway Collectives">
+    <div class="head" data-in><h3 class="big">Before the show</h3><p>The teaser, a founder interview and the fittings.</p></div>
+    <a class="tile" href="videos/handog-teaser.mp4" data-text="Red heels, bubble wrap and a crosswalk, cut to announce the runway show." data-in><div class="pic"><img src="posters/handog-teaser.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Handog 2026 teaser</b><small>Red heels, bubble wrap and a crosswalk, cut to announce the runway show.</small></a>
+    <a class="tile" href="videos/celle-founder.mp4" data-text="An interview with the owner of a fashion rental, captioned on stitched clothing labels." data-in><div class="pic"><img src="posters/celle-founder.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Célle, the founder</b><small>An interview with the owner of a fashion rental, captioned on stitched clothing labels.</small></a>
+    <a class="tile" href="videos/rate-my-pose.mp4" data-text="Models score their own poses during fittings, edited like a fighting game." data-in><div class="pic"><img src="posters/rate-my-pose.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Rate my pose</b><small>Models score their own poses during fittings, edited like a fighting game.</small></a>
   </div>
-</section>
-
-<!-- ================= SMM ================= -->
-<section class="work-section" id="work-smm">
-  <div class="wrap">
-    <div class="work-head reveal">
-      <div class="eyebrow">01 · Social Media Management</div>
-      <h2 class="display">Social Media Design &amp; Management</h2>
-      <p>
-        I've run targeted Facebook and Instagram campaigns for a tech
-        startup, designed the graphics behind them, and managed the content
-        calendar end-to-end.
-      </p>
-      <div class="badge-row">
-        <div class="app-badge" style="background:#2790ce">Ps</div>
-        <div class="app-badge" style="background:#ef7f1a">Ai</div>
-        <div class="app-badge" style="background:#1877f2">FB</div>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div>
-        <div class="brand-grid">
-          <div class="brand-item tall">
-            <img src="pubmats/Dashley Debut main.png" alt="Dashley's debut invitation design" />
-            <div class="brand-caption"><strong>Dashley's Debut</strong><span>Event Invitation Design</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/Screenshot 2026-08-26 120650.png" alt="ABDevify Facebook feed post, website features" />
-            <div class="brand-caption"><strong>ABDevify</strong><span>Feed Post — Website Features</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/Screenshot 2026-08-26 120750.png" alt="ABDevify Facebook feed post, one-pager website" />
-            <div class="brand-caption"><strong>ABDevify</strong><span>Feed Post — One-Pager Website</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/image (1).png" alt="Math in Nature editorial poster" />
-            <div class="brand-caption"><strong>Math in Nature</strong><span>Editorial Poster Design</span></div>
-          </div>
-          <div class="brand-item wide">
-            <img src="pubmats/image (7).png" alt="ABDevify Facebook feed post, carbon footprint" />
-            <div class="brand-caption"><strong>ABDevify</strong><span>Feed Post — Carbon Footprint</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/image (2).png" alt="Humans vs A.I. editorial poster" />
-            <div class="brand-caption"><strong>Humans vs A.I.</strong><span>Editorial Poster Design</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/image (9).png" alt="So Many Colors and Shapes lyric poster" />
-            <div class="brand-caption"><strong>So Many Colors &amp; Shapes</strong><span>Lyric Poster Design</span></div>
-          </div>
-          <div class="brand-item">
-            <img src="pubmats/image.png" alt="Diyos, Puso collage poster" />
-            <div class="brand-caption"><strong>Diyos, Puso</strong><span>Collage Poster Design</span></div>
-          </div>
-        </div>
-        <div class="hash-row">#instagramfeed &nbsp;#socialmedia &nbsp;#contentcreation</div>
-      </div>
-    </div>
+  <h3 class="big monly">Backstage at Handog 2026</h3>
+  <div class="grid five rail" data-group="South Runway Collectives">
+    <div class="head" data-in><h3 class="big">Backstage at Handog 2026</h3><p>Quick interviews with a designer and the models.</p></div>
+    <a class="tile" href="videos/backstage-norgine.mp4" data-text="The designer talks about the collection backstage." data-in><div class="pic"><img src="posters/backstage-norgine.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Norgine Rambaud</b><small>The designer talks about the collection backstage.</small></a>
+    <a class="tile" href="videos/backstage-pass-the-mic.mp4" data-text="Describe your outfit in three words." data-in><div class="pic"><img src="posters/backstage-pass-the-mic.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Pass the mic</b><small>Describe your outfit in three words.</small></a>
+    <a class="tile" href="videos/backstage-blue-gown.mp4" data-text="A model sums up the look." data-in><div class="pic"><img src="posters/backstage-blue-gown.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The blue gown</b><small>A model sums up the look.</small></a>
+    <a class="tile" href="videos/backstage-blue-shirt.mp4" data-text="Streetwear, bold, aesthetic." data-in><div class="pic"><img src="posters/backstage-blue-shirt.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The blue shirt</b><small>Streetwear, bold, aesthetic.</small></a>
   </div>
-</section>
+</div></section>
 
-<!-- ================= PUBMAT / GRAPHIC DESIGN ================= -->
-<section class="work-section" id="work-pubmat">
-  <div class="wrap">
-    <div class="work-head reveal">
-      <div class="eyebrow">02 · Brand Identity Design</div>
-      <h2 class="display">Brand Identity &amp; Visual Design</h2>
-      <p>
-        From logo marks and color systems to packaging, product mockups, and
-        campaign posters — I build out complete brand identities that stay
-        consistent across every touchpoint, print or digital.
-      </p>
-      <div class="badge-row">
-        <div class="app-badge" style="background:#2790ce">Ps</div>
-        <div class="app-badge" style="background:#ef7f1a">Ai</div>
-      </div>
-    </div>
-
-    <div class="brand-grid reveal">
-      <div class="brand-item tall">
-        <img src="branding/eco quench.jpg" alt="EcoQuench campaign poster and product mockup" />
-        <div class="brand-caption"><strong>EcoQuench</strong><span>Campaign Poster &amp; Product Mockup</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/MARS ISNT AN OPTION FINAL FRONT.png" alt="Save Earth streetwear graphic, front" />
-        <div class="brand-caption"><strong>Save Earth</strong><span>Streetwear Graphic — Front</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/back.png" alt="Save Earth streetwear graphic, back" />
-        <div class="brand-caption"><strong>Save Earth</strong><span>Streetwear Graphic — Back</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/PURRFECT TOTE LOGO.png" alt="Purrfect Tote logo mark" />
-        <div class="brand-caption"><strong>Purrfect Tote</strong><span>Logo Mark</span></div>
-      </div>
-      <div class="brand-item wide">
-        <img src="branding/PURRFECT TOTE PACKAGING.png" alt="Purrfect Tote packaging mockup" />
-        <div class="brand-caption"><strong>Purrfect Tote</strong><span>Packaging Mockup</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/Purrfect Tote - 3.png" alt="Purrfect Tote brand tile" />
-        <div class="brand-caption"><strong>Purrfect Tote</strong><span>Brand Tile</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/007-gravity-jewelry-paper-bag-mockup-psd-brand_800x.png" alt="Purrfect Tote retail bag mockup" />
-        <div class="brand-caption"><strong>Purrfect Tote</strong><span>Retail Bag Mockup</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="branding/moeny mind LOGO.png" alt="Money Mind Stories podcast logo" />
-        <div class="brand-caption"><strong>Money Mind Stories</strong><span>Podcast Logo</span></div>
-      </div>
-      <div class="brand-item wide">
-        <img src="branding/image (8).png" alt="JUST logo color system" />
-        <div class="brand-caption"><strong>JUST</strong><span>Logo &amp; Color System</span></div>
-      </div>
-    </div>
-    <div class="hash-row">#brandidentity &nbsp;#logodesign &nbsp;#packaging &nbsp;#productmockup</div>
+<!-- MONTARRA -->
+<section class="sage" id="montarra"><div class="wrap">
+  <div class="title" data-in><h2>Montarra Design and Construction</h2><p>House tours with the architects, captioned in Taglish. The 3D renders are cut against the actual build so you can see one become the other.</p></div>
+  <div class="grid six" data-group="Montarra Design and Construction">
+    <a class="tile" href="videos/montarra-front-door.mp4" data-text="Why the door doesn’t face the street." data-in><div class="pic"><img src="posters/montarra-front-door.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The front door</b><small>Why the door doesn’t face the street.</small></a>
+    <a class="tile" href="videos/montarra-drawing-to-house.mp4" data-text="The 3D render next to the actual build." data-in><div class="pic"><img src="posters/montarra-drawing-to-house.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>From the drawing to the house</b><small>The 3D render next to the actual build.</small></a>
+    <a class="tile" href="videos/montarra-30-foot-gate.mp4" data-text="A wide gate and room for three cars." data-in><div class="pic"><img src="posters/montarra-30-foot-gate.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>A 30-foot gate</b><small>A wide gate and room for three cars.</small></a>
+    <a class="tile" href="videos/montarra-pizza-lot.mp4" data-text="Building on a lot with uneven edges." data-in><div class="pic"><img src="posters/montarra-pizza-lot.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The pizza-shaped lot</b><small>Building on a lot with uneven edges.</small></a>
+    <a class="tile" href="videos/montarra-grand-staircase.mp4" data-text="The staircase as a render and on site." data-in><div class="pic"><img src="posters/montarra-grand-staircase.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The grand staircase</b><small>The staircase as a render and on site.</small></a>
+    <a class="tile" href="videos/montarra-woodwork.mp4" data-text="Doors, stairs and ceilings in detail." data-in><div class="pic"><img src="posters/montarra-woodwork.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>The woodwork, up close</b><small>Doors, stairs and ceilings in detail.</small></a>
   </div>
-</section>
+</div></section>
 
-<!-- ================= VIDEO EDITING ================= -->
-<section class="work-section" id="work-video">
-  <div class="wrap">
-    <div class="work-head reveal">
-      <div class="eyebrow">03 · Video Editing</div>
-      <h2 class="display">Content Creation &amp; Video Editing</h2>
-      <p>
-        20+ videos a year in Premiere Pro, After Effects, and DaVinci
-        Resolve — including same-day turnarounds for concerts, pageants,
-        and school film projects shot and cut on location. Below are live
-        embeds of actual edits, pulled straight from Facebook.
-      </p>
-      <div class="badge-row">
-        <div class="app-badge" style="background:#00005b">Pr</div>
-        <div class="app-badge" style="background:#001b36">Lr</div>
-        <div class="app-badge" style="background:#1877f2">FB</div>
-      </div>
-    </div>
-
-    <!-- Live Facebook video embeds of actual edits, side by side.
-         Scrolls horizontally on all screen sizes. To swap a video: change the
-         href= value (URL-encoded) inside the matching iframe's src below. -->
-    <div class="video-scroll-row reveal">
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4580332808866097&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2749767495420998&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1578593943295939&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1229641748977815&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F898756769481995&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2351347935052335&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-      <div class="video-card-scroll">
-        <iframe
-          src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F269413729343462&show_text=false&width=260"
-          width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no"
-          frameborder="0" allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-    </div>
-    <div class="hash-row reveal">#videoediting &nbsp;#reels &nbsp;#contentcreation</div>
+<!-- FASHION AND PAGEANTS -->
+<section id="fashion"><div class="wrap">
+  <div class="title" data-in><h2>Fashion and pageants</h2><p>Runways, shoots and candidate videos, from Model Prodigy Circle shows to Binibining GenTri.</p></div>
+  <div class="grid five rail" data-group="Fashion and pageants">
+    <a class="tile" href="videos/mpc-magazine.mp4" data-text="Behind the scenes of the Model Prodigy Circle shoot." data-in><div class="pic"><img src="posters/mpc-magazine.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>MPC’s first look book</b><small>Behind the scenes of the Model Prodigy Circle shoot.</small></a>
+    <a class="tile" href="videos/mpc-contract-signing.mp4" data-text="Model Prodigy Circle at Marco Jose Studios." data-in><div class="pic"><img src="posters/mpc-contract-signing.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>MPC contract signing</b><small>Model Prodigy Circle at Marco Jose Studios.</small></a>
+    <a class="tile" href="videos/mpc-global.mp4" data-text="Model Prodigy Circle on the runway, 2024." data-in><div class="pic"><img src="posters/mpc-global.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>MPC Global runway</b><small>Model Prodigy Circle on the runway, 2024.</small></a>
+    <a class="tile" href="videos/michaisy-runway-bts.mp4" data-text="Behind the scenes of the runway video." data-in><div class="pic"><img src="posters/michaisy-runway-bts.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Michaisy’s runway shoot</b><small>Behind the scenes of the runway video.</small></a>
+    <a class="tile" href="videos/michaisy-tree-planting.mp4" data-text="Binibining GenTri candidates plant trees." data-in><div class="pic"><img src="posters/michaisy-tree-planting.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Tree planting</b><small>Binibining GenTri candidates plant trees.</small></a>
   </div>
-</section>
-
-<!-- ================= CERTIFICATION ================= -->
-<section class="work-section" id="work-certification">
-  <div class="wrap">
-    <div class="work-head reveal">
-      <div class="eyebrow">04 · Certification</div>
-      <h2 class="display">Work Immersion Certification</h2>
-      <p>
-        During senior high school, I completed a Work Immersion Program
-        simulating a real office environment — <strong>Skill Sandbox</strong>,
-        a joint initiative by St. Edward School and the Center for Social
-        Innovation Foundation. As the program's Social Media Manager, I
-        created digital assets and branding materials for our trainees, and
-        our final project was building a full logo and brand identity for
-        the program itself — an early, hands-on lesson in professional
-        branding and teamwork.
-      </p>
-    </div>
-
-    <div class="brand-grid reveal">
-      <div class="brand-item wide">
-        <img src="skillsandbox/Skill Sandbox Pubmats - 1.png" alt="Skill Sandbox team and program poster" />
-        <div class="brand-caption"><strong>Skill Sandbox</strong><span>Team &amp; Program Poster</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="skillsandbox/Skill Sandbox Pubmats - 3.png" alt="Skill Sandbox brand reveal poster" />
-        <div class="brand-caption"><strong>Skill Sandbox</strong><span>Brand Reveal Poster</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="skillsandbox/Skill Sandbox Pubmats - 4.png" alt="Skill Sandbox logo mark" />
-        <div class="brand-caption"><strong>Skill Sandbox</strong><span>Logo Mark</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="skillsandbox/Skill Sandbox Pubmats - 2.png" alt="Skill Sandbox courses pubmat" />
-        <div class="brand-caption"><strong>Skill Sandbox</strong><span>Courses Pubmat</span></div>
-      </div>
-      <div class="brand-item">
-        <img src="skillsandbox/playlist cover.png" alt="Skill Sandbox playlist cover art" />
-        <div class="brand-caption"><strong>Skill Sandbox</strong><span>Playlist Cover Art</span></div>
-      </div>
-    </div>
-    <div class="hash-row">#workimmersion &nbsp;#skillsandbox &nbsp;#brandidentity</div>
+  <div class="grid three" data-group="Fashion and pageants">
+    <a class="tile wide" href="videos/milca-advocacy.mp4" data-text="Collage graphics and patterns over the footage." data-in><div class="pic"><img src="posters/milca-advocacy.webp" width="1280" height="720" alt="" loading="lazy" /></div><b>Milca’s advocacy video</b><small>Collage graphics and patterns over the footage.</small></a>
+    <a class="tile wide" href="videos/michaisy-heels.mp4" data-text="A walk told through close-ups of the shoes." data-in><div class="pic"><img src="posters/michaisy-heels.webp" width="1280" height="720" alt="" loading="lazy" /></div><b>Michaisy in heels</b><small>A walk told through close-ups of the shoes.</small></a>
+    <a class="tile wide" href="videos/mpc-runway-2023.mp4" data-text="An event recap from the early days." data-in><div class="pic"><img src="posters/mpc-runway-2023.webp" width="1280" height="720" alt="" loading="lazy" /></div><b>Model Prodigy Circle, 2023</b><small>An event recap from the early days.</small></a>
   </div>
-</section>
+</div></section>
 
-<!-- ================= FOOTER / CONTACT ================= -->
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-top">
-      <div>
-        <img src="images/logo-full.png" alt="JCVRSE — Multimedia Content Producer" style="height:48px;border-radius:10px;margin-bottom:22px;display:block;" />
-        <h2 class="display">Let's <span class="hl">work</span> together.</h2>
-        <p>
-          Have a project in mind — a page to manage, a video to cut, a
-          pubmat to design? Send me a message and let's talk.
-        </p>
-      </div>
-      <div class="footer-card">
-        <div class="contact-socials">
-          <a href="https://www.facebook.com/jc.bautista.7370" target="_blank" rel="noopener" aria-label="Facebook profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/james-christian-bautista-511456292" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61584500200167" target="_blank" rel="noopener" aria-label="Facebook page">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-          </a>
-        </div>
-        <div class="footer-links">
-          <a href="mailto:jcbautista0427@gmail.com">jcbautista0427@gmail.com</a>
-          <a href="tel:+639156536660">0915-653-6660</a>
-          <a href="https://drive.google.com/drive/folders/1fnebOFE2l5rLBXkbV9rkqkrXhPfgTeUE?usp=drive_link" target="_blank" rel="noopener">Full portfolio (Google Drive)</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 James Bautista · JCVRSE. All rights reserved.</span>
-      <span>Built with care · Powered by pixels and coffee</span>
-    </div>
+<!-- BRANDS -->
+<section class="white" id="brands"><div class="wrap">
+  <div class="title" data-in><h2>Cafés and brands</h2><p>Short stories for local businesses, with captions and graphics made for each one.</p></div>
+  <div class="grid four rail" data-group="Cafés and brands">
+    <div class="head" data-in><h3 class="big">Made for the feed</h3><p>Vertical videos, each about a minute or less.</p></div>
+    <a class="tile" href="videos/brgy-bunyi.mp4" data-text="Coffee by day, cocktails by night. The progress bar is a match burning down." data-in><div class="pic"><img src="posters/brgy-bunyi.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Brgy. Bunyi</b><small>Coffee by day, cocktails by night. The progress bar is a match burning down.</small></a>
+    <a class="tile" href="videos/eight-cup.mp4" data-text="The story of a coffee shop that started tiny." data-in><div class="pic"><img src="posters/eight-cup.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Eight Cup</b><small>The story of a coffee shop that started tiny.</small></a>
+    <a class="tile" href="videos/breaktime-beauty.mp4" data-text="“When did you last take a break?” A short interview from General Trias." data-in><div class="pic"><img src="posters/breaktime-beauty.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Breaktime Beauty</b><small>“When did you last take a break?” A short interview from General Trias.</small></a>
   </div>
-</footer>
+  <div class="grid six" data-group="Cafés and brands">
+    <a class="tile" href="videos/eightcup-syd-1.mp4" data-text="Live acoustic night." data-in><div class="pic"><img src="posters/eightcup-syd-1.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Syd Hartha at Eight Cup</b><small>Live acoustic night.</small></a>
+    <a class="tile" href="videos/eightcup-haviro.mp4" data-text="Live set with lyrics on screen." data-in><div class="pic"><img src="posters/eightcup-haviro.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Haviro at Eight Cup</b><small>Live set with lyrics on screen.</small></a>
+    <a class="tile" href="videos/eightcup-syd-2.mp4" data-text="From the same night." data-in><div class="pic"><img src="posters/eightcup-syd-2.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Syd Hartha, one more song</b><small>From the same night.</small></a>
+    <a class="tile" href="videos/izanagi-packaging.mp4" data-text="Embroidery and tags, up close." data-in><div class="pic"><img src="posters/izanagi-packaging.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Izanagi Wear</b><small>Embroidery and tags, up close.</small></a>
+    <a class="tile" href="videos/izanagi-bts.mp4" data-text="Behind the scenes." data-in><div class="pic"><img src="posters/izanagi-bts.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>Izanagi Wear, the shoot</b><small>Behind the scenes.</small></a>
+    <a class="tile" href="videos/taps-court.mp4" data-text="Interview, basketball and quick picks." data-in><div class="pic"><img src="posters/taps-court.webp" width="720" height="1280" alt="" loading="lazy" /></div><b>A day at the court</b><small>Interview, basketball and quick picks.</small></a>
+  </div>
+  <div class="fb"><h3 class="big" data-in>Earlier reels on Facebook</h3>
+    <div class="fbrow" tabindex="0" role="region" aria-label="Facebook reels, scroll sideways">
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4580332808866097&show_text=false&width=260" title="Reel on Facebook, 1 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2749767495420998&show_text=false&width=260" title="Reel on Facebook, 2 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1578593943295939&show_text=false&width=260" title="Reel on Facebook, 3 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1229641748977815&show_text=false&width=260" title="Reel on Facebook, 4 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F898756769481995&show_text=false&width=260" title="Reel on Facebook, 5 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2351347935052335&show_text=false&width=260" title="Reel on Facebook, 6 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+      <div><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F269413729343462&show_text=false&width=260" title="Reel on Facebook, 7 of 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    </div></div>
+</div></section>
 
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-  <img id="lightboxImg" src="" alt="" />
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
+<!-- DESIGN -->
+<section id="design"><div class="wrap">
+  <h2 data-in style="margin-bottom:clamp(32px,4vw,56px)">Design work</h2>
+  <div class="grid quad art posters">
+    <div class="head span2" data-in><h3 class="big">Posters</h3><p>Editorial, lyric and campaign posters, built from collage, texture and type.</p></div>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/image-1.webp" width="1046" height="1400" alt="Math in Nature, editorial poster" loading="lazy" /></span><b>Math in Nature</b><small>Editorial poster</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/image-2.webp" width="1100" height="1400" alt="Humans vs A.I., editorial poster" loading="lazy" /></span><b>Humans vs A.I.</b><small>Editorial poster</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/image-9.webp" width="1050" height="1400" alt="So Many Colors &amp; Shapes, lyric poster" loading="lazy" /></span><b>So Many Colors &amp; Shapes</b><small>Lyric poster</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/image.webp" width="1050" height="1400" alt="Diyos, Puso, collage poster" loading="lazy" /></span><b>Diyos, Puso</b><small>Collage poster</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/eco-quench.webp" width="1050" height="1400" alt="EcoQuench, campaign poster and product mockup" loading="lazy" /></span><b>EcoQuench</b><small>Campaign poster and product mockup</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/back.webp" width="1050" height="1400" alt="Save Earth, streetwear graphic" loading="lazy" /></span><b>Save Earth</b><small>Streetwear graphic</small></button>
+  </div>
+  <div class="grid quad art">
+    <div class="head all" data-in><h3 class="big">Brand identity</h3><p>Logos, color systems and packaging that stay consistent in print and on screen.</p></div>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/purrfect-tote-logo.webp" width="1400" height="1338" alt="Purrfect Tote, logo mark" loading="lazy" /></span><b>Purrfect Tote</b><small>Logo mark</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/purrfect-tote-packaging.webp" width="1400" height="934" alt="Purrfect Tote, packaging mockup" loading="lazy" /></span><b>Purrfect Tote</b><small>Packaging mockup</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/image-8.webp" width="1110" height="1400" alt="JUST, logo and color system" loading="lazy" /></span><b>JUST</b><small>Logo and color system</small></button>
+    <button class="piece" type="button" data-in><span class="sq"><img src="img/skill-sandbox-pubmats---4.webp" width="1400" height="1174" alt="Skill Sandbox, logo for a senior high school program" loading="lazy" /></span><b>Skill Sandbox</b><small>Logo for a senior high school program</small></button>
+  </div>
+</div></section>
+
+<section class="about white" id="about"><div class="wrap">
+  <img src="images/about-photo.jpg" alt="James Bautista" loading="lazy" data-in />
+  <div data-in><h2>Hello.</h2>
+    <p>I’m James Christian Bautista, known online as JCVRSE. I’m a multimedia content creator with 3+ years of freelance work for small businesses, community organizations and a tech startup. My Computer Science background and AI-tool workflow usually mean same-day turnarounds.</p>
+    <dl>
+      <div><dt>Content Creator, Video Editor and Marketing Assistant</dt><dd>Freelance, January 2022 to present</dd></div>
+      <div><dt>Marketing Assistant, web dev startup</dt><dd>August to December 2023</dd></div>
+      <div><dt>BS Computer Science, Cavite State University (Bacoor)</dt><dd>2023 to present, expected 2028</dd></div>
+      <div><dt>Tools</dt><dd>Premiere Pro, After Effects, DaVinci Resolve, CapCut, Photoshop, Canva, Adobe Express, Gemini Veo 3, ChatGPT</dd></div>
+    </dl></div>
+</div></section>
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+  <img class="full" src="img/logo-full-crop.webp" width="378" height="202" alt="JCVRSE, Multimedia Content Producer" loading="lazy" />
+  <h2>Let’s create something.</h2>
+  <a class="mail" href="mailto:jcbautista0427@gmail.com">jcbautista0427@gmail.com</a>
+  <div class="foot"><p><a href="tel:+639156536660">0915-653-6660</a><br />General Trias, Cavite<br /><a href="https://drive.google.com/drive/folders/1fnebOFE2l5rLBXkbV9rkqkrXhPfgTeUE?usp=drive_link" target="_blank" rel="noopener">Full portfolio on Google Drive</a></p>
+    <div class="soc"><a href="https://www.facebook.com/jc.bautista.7370" target="_blank" rel="noopener" aria-label="Facebook profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.linkedin.com/in/james-christian-bautista-511456292" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61584500200167" target="_blank" rel="noopener" aria-label="Facebook page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a></div><p>© 2026 James Bautista, JCVRSE</p></div>
+</div></section>
+
+<dialog id="player" aria-labelledby="pt"><video controls playsinline preload="none"></video><div class="info"><h3 id="pt"></h3><p class="who"></p><p class="txt"></p><div class="ctl"><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></div></dialog>
+<dialog id="box" aria-label="Design piece"><img alt="" /><p></p><button type="button" data-close>Close</button></dialog>
 
 <script>
-  // mobile menu toggle
-  const burger = document.getElementById('burgerBtn');
-  const menu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
-
-  // "worked with" logo marquee: drag follows the cursor, release and it keeps auto-scrolling
-  (function () {
-    const track = document.getElementById('workedWithTrack');
-    const speed = 0.6; // px per frame, auto-scroll right-to-left
-    let offset = 0;
-    let halfWidth = track.scrollWidth / 2;
-    let dragging = false;
-    let startX = 0;
-    let startOffset = 0;
-
-    function wrap() {
-      if (halfWidth <= 0) return;
-      while (offset <= -halfWidth) offset += halfWidth;
-      while (offset > 0) offset -= halfWidth;
-    }
-
-    function tick() {
-      if (!dragging) {
-        offset -= speed;
-        wrap();
-      }
-      track.style.transform = `translateX(${offset}px)`;
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-
-    window.addEventListener('resize', () => { halfWidth = track.scrollWidth / 2; });
-
-    track.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startX = e.clientX;
-      startOffset = offset;
-      track.classList.add('dragging');
-      track.setPointerCapture(e.pointerId);
-    });
-    track.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      offset = startOffset + (e.clientX - startX);
-      wrap();
-    });
-    function endDrag() {
-      dragging = false;
-      track.classList.remove('dragging');
-    }
-    track.addEventListener('pointerup', endDrag);
-    track.addEventListener('pointercancel', endDrag);
-    track.addEventListener('pointerleave', endDrag);
-  })();
-
-  // image lightbox: click a work-grid photo to view it full size, uncropped
-  (function () {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const closeBtn = document.getElementById('lightboxClose');
-
-    document.querySelectorAll('.brand-item img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.currentSrc || img.src;
-        lightboxImg.alt = img.alt;
-        const captionEl = img.closest('.brand-item').querySelector('.brand-caption');
-        const strong = captionEl && captionEl.querySelector('strong');
-        const span = captionEl && captionEl.querySelector('span');
-        lightboxCaption.textContent = strong && span ? `${strong.textContent} — ${span.textContent}` : img.alt;
-        lightbox.classList.add('open');
-      });
-    });
-
-    function closeLightbox() { lightbox.classList.remove('open'); }
-    closeBtn.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-  })();
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // silent loops at the top only run while on screen
+  $$('.loop').forEach(v => { if (calm) { v.removeAttribute('autoplay'); v.pause(); } else new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v); });
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty('--d', i * 60 + 'ms'); e.target.classList.add('in'); io.unobserve(e.target); }), { rootMargin: '0px 0px -6% 0px' });
+  $$('[data-in]').forEach(el => io.observe(el));
+  // video player: previous and next stay within the same client
+  const pl = $('#player'), v = $('video', pl); let set = [], at = 0;
+  const show = i => { at = (i + set.length) % set.length; const t = set[at], g = t.closest('[data-group]').dataset.group;
+    pl.classList.toggle('w', t.classList.contains('wide')); v.poster = $('img', t).src; v.src = t.href; $('#pt').textContent = $('b', t).textContent; $('.who', pl).textContent = g; $('.txt', pl).textContent = t.dataset.text; v.play().catch(() => {}); };
+  $$('.tile').forEach(t => t.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+    set = $$('.tile', t.closest('section')); pl.showModal(); show(set.indexOf(t)); }));
+  $$('[data-go]').forEach(b => b.onclick = () => show(at + +b.dataset.go));
+  v.addEventListener('ended', () => show(at + 1));
+  pl.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+  const box = $('#box');
+  $$('.piece').forEach(p => p.onclick = () => { const i = $('img', p); $('img', box).src = i.src; $('img', box).alt = i.alt; $('p', box).textContent = i.alt; box.showModal(); });
+  $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.matches('[data-close]')) d.close(); }));
+})();
 </script>
-
 </body>
 </html>
